@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "baseline",
+    "statuses": [
+      "normal\t200",
+      "missing\t200",
+      "sqli\t200",
+      "xss\t200"
+    ]
+  },
+  {
+    "mode": "blocking",
+    "statuses": [
+      "normal\t200",
+      "missing\t200",
+      "sqli\t403",
+      "xss\t403"
+    ]
+  },
+  {
+    "mode": "fixed",
+    "statuses": [
+      "normal\t200",
+      "missing\t200",
+      "sqli\t200",
+      "xss\t200"
+    ]
+  },
+  {
+    "mode": "secure",
+    "statuses": [
+      "normal\t200",
+      "missing\t200",
+      "sqli\t403",
+      "xss\t403"
+    ]
+  }
+]

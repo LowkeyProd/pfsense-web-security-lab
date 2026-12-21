@@ -1,0 +1,41 @@
+﻿{
+    "passed":  true,
+    "cycle_verified_at":  "2026-12-21T10:22:10.8887217+07:00",
+    "shutdown_and_boot_task_duration":  "1m21s",
+    "shutdown_completed_approx":  "2026-12-21T10:21+07:00",
+    "running_vms_after_stop":  0,
+    "running_vms_after_start":  3,
+    "tunnels_after_stop":  0,
+    "serial_bridge_after_stop":  0,
+    "wan_ip":  "192.168.190.138",
+    "client_ip":  "192.168.190.137",
+    "web_ip":  "10.10.20.10",
+    "management_ip":  "192.168.139.10",
+    "containers":  [
+                       "app:running:",
+                       "waf:running:healthy"
+                   ],
+    "default_mode":  {
+                         "WAF_MODE":  "On",
+                         "APP_SAFE_MODE":  "1"
+                     },
+    "client_through_wan_checks":  {
+                                      "http":  {
+                                                   "root":  200,
+                                                   "search_keyboard":  200,
+                                                   "sqli":  403,
+                                                   "xss":  403,
+                                                   "safe_mode_true":  true,
+                                                   "passed":  true
+                                               },
+                                      "https":  {
+                                                    "root":  200,
+                                                    "search_keyboard":  200,
+                                                    "sqli":  403,
+                                                    "xss":  403,
+                                                    "safe_mode_true":  true,
+                                                    "passed":  true
+                                                }
+                                  },
+    "note":  "Stop-Lab.ps1 shut down web (soft), tunnel, client (soft), and pfSense (SSH /sbin/shutdown -p now). Start-Lab.ps1 booted pfSense without serial-console.js, waited for readiness, launched tunnel, auto-started Docker containers, synced DHCP/alias, and passed live HTTP/HTTPS client-through-WAN checks."
+}

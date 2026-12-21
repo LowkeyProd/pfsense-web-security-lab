@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-12-21T10:19:55.0072254+07:00",
+  "pfsense_version": "2.9.2-RELEASE",
+  "installer_original_gz_sha256": "184514fe7df0d339362c1e33fa051c464577a450528759b343ade894c7c57955",
+  "waf_image": "owasp/modsecurity-crs@sha256:254e73f5add9a16a8a18b170da893bf7604619a0ef1bf4156f9c0a20c42cbcfd",
+  "waf_default_mode": {
+    "WAF_MODE": "On",
+    "APP_SAFE_MODE": "1"
+  },
+  "rule_count": 12,
+  "disabled_rules": [
+    "DMZ_TEMP_UPDATES"
+  ],
+  "nat_port_forward_count": 2,
+  "nat_port_forwards": [
+    {
+      "descr": "WAN_80_TO_WAF",
+      "proto": "tcp",
+      "dst_port": "80",
+      "target": "10.10.20.10",
+      "local_port": "8080"
+    },
+    {
+      "descr": "WAN_443_TO_WAF",
+      "proto": "tcp",
+      "dst_port": "443",
+      "target": "10.10.20.10",
+      "local_port": "8443"
+    }
+  ],
+  "aliases": [
+    {
+      "name": "LAB_ADMIN",
+      "type": "host",
+      "address": "192.168.139.1",
+      "descr": "Windows host management adapter"
+    },
+    {
+      "name": "LAB_CLIENTS",
+      "type": "host",
+      "address": "192.168.190.137 192.168.190.1",
+      "descr": "Dedicated test client and Windows WAN-side adapter"
+    },
+    {
+      "name": "WAF_HOST",
+      "type": "host",
+      "address": "10.10.20.10",
+      "descr": "Ubuntu WAF Docker host"
+    },
+    {
+      "name": "INTERNAL_NETS",
+      "type": "network",
+      "address": "192.168.139.0/24 10.10.20.0/24 192.168.190.0/24",
+      "descr": "Lab internal and upstream private networks"
+    },
+    {
+      "name": "PF_ADMIN_PORTS",
+      "type": "port",
+      "address": "22 443",
+      "descr": "SSH and HTTPS management"
+    },
+    {
+      "name": "WEB_ADMIN_PORTS",
+      "type": "port",
+      "address": "22 8080 8443",
+      "descr": "Ubuntu SSH and WAF listeners"
+    },
+    {
+      "name": "UPDATE_PORTS",
+      "type": "port",
+      "address": "80 443",
+      "descr": "Temporary package download ports"
+    }
+  ],
+  "note": "No alias or filter rule references temporary port 2222 (only historical <revision><description> records its removal)."
+}

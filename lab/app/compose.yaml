@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    environment:
+      APP_SAFE_MODE: "${APP_SAFE_MODE:-0}"
+    networks:
+      - backend
+    restart: unless-stopped
+
+  waf:
+    image: "${CRS_IMAGE:-owasp/modsecurity-crs:nginx}"
+    environment:
+      BACKEND: "http://app:8000"
+      PORT: "8080"
+      SSL_PORT: "8443"
+      MODSEC_RULE_ENGINE: "${WAF_MODE:-DetectionOnly}"
+      BLOCKING_PARANOIA: "1"
+      ANOMALY_INBOUND: "5"
+      MODSEC_AUDIT_ENGINE: "RelevantOnly"
+      MODSEC_AUDIT_LOG: "/dev/stdout"
+      MODSEC_AUDIT_LOG_FORMAT: "JSON"
+      MODSEC_AUDIT_LOG_TYPE: "Serial"
+      MODSEC_AUDIT_LOG_RELEVANT_STATUS: ".*"
+      ERRORLOG: "/dev/stderr"
+      ACCESSLOG: "/dev/stdout"
+    ports:
+      - "${WAF_BIND_IP:-10.10.20.10}:${WAF_HTTP_PORT:-8080}:8080"
+      - "${WAF_BIND_IP:-10.10.20.10}:${WAF_HTTPS_PORT:-8443}:8443"
+    depends_on:
+      - app
+    networks:
+      - edge
+      - backend
+    restart: unless-stopped
+
+networks:
+  edge: {}
+  backend:
+    internal: true

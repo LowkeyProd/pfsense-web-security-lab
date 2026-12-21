@@ -1,0 +1,52 @@
+[
+  {
+    "client": "192.168.190.137",
+    "uri": "/search?q=missing%27+OR+1%3d1+--+",
+    "status": 403,
+    "interrupted": true,
+    "rules": [
+      "920350",
+      "942100",
+      "949110"
+    ]
+  },
+  {
+    "client": "192.168.190.137",
+    "uri": "/xss?q=%3cscript%3ealert%28%22LAB-XSS%22%29%3c%2fscript%3e",
+    "status": 403,
+    "interrupted": true,
+    "rules": [
+      "920350",
+      "941100",
+      "941110",
+      "941160",
+      "941390",
+      "949110"
+    ]
+  },
+  {
+    "client": "192.168.190.137",
+    "uri": "/search?q=missing%27+OR+1%3d1+--+",
+    "status": 403,
+    "interrupted": true,
+    "rules": [
+      "920350",
+      "942100",
+      "949110"
+    ]
+  },
+  {
+    "client": "192.168.190.137",
+    "uri": "/xss?q=%3cscript%3ealert%28%22LAB-XSS%22%29%3c%2fscript%3e",
+    "status": 403,
+    "interrupted": true,
+    "rules": [
+      "920350",
+      "941100",
+      "941110",
+      "941160",
+      "941390",
+      "949110"
+    ]
+  }
+]

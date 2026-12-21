@@ -1,0 +1,46 @@
+# Local credentials, keys, machine state and cloud-init seeds
+lab/configs/*
+!lab/configs/README.md
+# Large VM/install assets and temporary tools
+lab/vms/
+lab/iso/
+lab/downloads/
+lab/tmp/
+lab/tools/
+*.iso
+*.iso.gz
+*.vmdk
+*.vmem
+*.vmss
+*.nvram
+*.qcow2
+*.vhd*
+*.pem
+*.key
+*.pcap*
+*.log
+*.xml
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Only the reviewed evidence snapshot is tracked by default.
+lab/evidence/*
+!lab/evidence/README.md
+!lab/evidence/smoke-summary.json
+!lab/evidence/status-audit-summary.json
+!lab/evidence/cold-boot-verification.json
+!lab/evidence/final-config-manifest.json
+!lab/evidence/browser-xss/
+lab/evidence/browser-xss/*
+!lab/evidence/browser-xss/baseline.json
+!lab/evidence/browser-xss/baseline.png
+!lab/evidence/browser-xss/blocking.json
+!lab/evidence/browser-xss/blocking.png
+!lab/evidence/end-to-end-20261221T025944Z/
+lab/evidence/end-to-end-20261221T025944Z/*
+!lab/evidence/end-to-end-20261221T025944Z/result.json

