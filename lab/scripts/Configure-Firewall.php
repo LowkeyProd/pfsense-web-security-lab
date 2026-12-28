@@ -18,7 +18,8 @@ if (!str_starts_with($publicKey,'ssh-ed25519 ')) { throw new RuntimeException('U
 config_set_path('system/hostname','fw-websec');
 config_set_path('system/domain','lab.home.arpa');
 config_set_path('system/timezone','Asia/Ho_Chi_Minh');
-config_set_path('system/disableantilockout',true);
+config_del_path('system/disableantilockout');
+config_set_path('system/webgui/noantilockout',true);
 config_set_path('system/ssh',['enable'=>'enabled','sshdkeyonly'=>'enabled','port'=>'22']);
 config_set_path('system/webgui/protocol','https');
 config_set_path('system/webgui/port','443');
