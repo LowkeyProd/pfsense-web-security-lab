@@ -59,7 +59,11 @@ Lab đầy đủ đã được thực nghiệm trên Windows x86-64 với VMware
 
 ## Giới hạn đã biết
 
-Script `Configure-Firewall.php` dùng khóa `system/disableantilockout`, nhưng pfSense CE 2.9.2 vẫn giữ rule Anti-Lockout mặc định trên LAN. Báo cáo ghi nhận rõ điểm này; nếu cần chỉ cho phép máy quản trị, phải kiểm tra khóa `system/webgui/noantilockout` và bảo đảm còn đường console trước khi thay đổi. Repo giữ nguyên source đã thử nghiệm.
+Script `Configure-Firewall.php` đã sửa khóa Anti-Lockout cho pfSense CE 2.9.2: xóa `system/disableantilockout` cũ và đặt `system/webgui/noantilockout=true`. Cấu hình này bỏ rule quản trị LAN tự động, để quyền SSH/HTTPS được giới hạn bởi rule `LAN_ADMIN_PFSENSE` với nguồn `LAB_ADMIN`.
+
+Thay đổi cấu hình đã được nghiệm thu trên lab ngày 28/12/2026: rule Anti-Lockout không còn trong PF runtime, kết nối SSH mới và đăng nhập GUI của admin vẫn hoạt động; cấu hình tồn tại qua cold shutdown/boot. Các báo cáo ngày 21/12 mô tả trạng thái trước khi sửa.
+
+Trước khi áp dụng lên một firewall khác, kiểm tra IP/alias `LAB_ADMIN`, rule cho phép quản trị, backup và đường console khôi phục. Commit source không tự thay đổi cấu hình của VM đang chạy. Các subnet, MAC và đường dẫn VMware trong script vẫn phản ánh lab gốc, cần đối chiếu khi triển khai trên máy khác.
 
 ## Nội dung public
 
